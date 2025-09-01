@@ -1,0 +1,19 @@
+# https://kubernetes.io/docs/concepts/services-networking/ingress/#the-ingress-resource
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kafdrop-ingress
+  namespace: kafka
+spec:
+  rules:
+  - host: kafdrop.evas1on.lan
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: kafdrop
+            port:
+              name: kafdrop

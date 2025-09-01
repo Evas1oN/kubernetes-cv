@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name:  kafdrop
+  namespace: kafka
+  labels:
+    app:  kafdrop
+spec:
+  selector:
+    matchLabels:
+      app: kafdrop
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app:  kafdrop
+    spec:
+      containers:
+      - name:  kafdrop
+        image:  obsidiandynamics/kafdrop:4.2.0
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 100m
+            memory: 512Mi
+        ports:
+          - name: kafdrop
+            containerPort: 9000
+        env:
+        - name: SERVER_SERVLET_CONTEXTPATH
+          value: /
+        - name: KAFKA_BROKERCONNECT
+          value: kafka-1.svc-kafka.kafka:9092,kafka-2.svc-kafka.kafka:9092,kafka-3.svc-kafka.kafka:9092

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafdrop
+  namespace: kafka
+spec:
+  selector:
+    app: kafdrop
+  type: ClusterIP
+  clusterIP: None
+  ports:
+  - name: kafdrop
+    protocol: TCP
+    port: 9000
+    targetPort: kafdrop
